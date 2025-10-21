@@ -1,0 +1,105 @@
+<!DOCTYPE html> <!-- Declaración HTML5 -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8"> <!-- Codificación de caracteres -->
+    <title>Agregar Gasto</title> <!-- Título de la pestaña -->
+
+    <!-- Estilos embebidos -->
+    <style>
+        body {
+            font-family: Arial, sans-serif; /* Fuente clara */
+            background-color: #f4f4f9; /* Fondo gris suave */
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            background-color: #333; /* Fondo oscuro */
+            color: #fff; /* Texto blanco */
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 500px; /* Contenedor pequeño */
+            margin: 30px auto; /* Centrado */
+            background: #fff; /* Fondo blanco */
+            padding: 25px;
+            border-radius: 10px; /* Bordes redondeados */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Sombra ligera */
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #28a745; /* Verde */
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado principal -->
+    <h1>Agregar Gasto a la Moto #{{ moto_id }}</h1>
+
+    <div class="container">
+        <!-- Formulario para agregar gasto -->
+        <form method="POST">
+            <!-- Campo de descripción -->
+            <label for="descripcion">Descripción:</label>
+            <input type="text" id="descripcion" name="descripcion" required>
+
+            <!-- Campo de monto -->
+            <label for="monto">Monto:</label>
+            <input type="number" id="monto" name="monto" step="0.01" required>
+
+            <!-- Botón para guardar -->
+            <button type="submit">Guardar Gasto</button>
+        </form>
+
+        <!-- Enlace para regresar -->
+        <a href="{{ url_for('moto_detail', moto_id=moto_id) }}" class="back-link">← Volver al detalle de la moto</a>
+    </div>
+
+</body>
+</html>

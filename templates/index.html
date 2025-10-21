@@ -1,0 +1,124 @@
+<!DOCTYPE html> <!-- Declaración del tipo de documento HTML5 -->
+<html lang="es"> <!-- Lenguaje de la página: español -->
+<head>
+    <meta charset="UTF-8"> <!-- Codificación de caracteres -->
+    <title>Lista de Motos</title> <!-- Título que aparece en la pestaña del navegador -->
+
+    <!-- Estilos embebidos para mejorar la apariencia -->
+    <style>
+        /* Estilo general del body */
+        body {
+            font-family: Arial, sans-serif; /* Fuente limpia y moderna */
+            background-color: #f4f4f9; /* Color de fondo suave */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Encabezado principal */
+        h1 {
+            text-align: center; /* Centrado */
+            background-color: #333; /* Fondo oscuro */
+            color: #fff; /* Texto blanco */
+            padding: 20px; /* Espaciado interno */
+            margin: 0;
+        }
+
+        /* Enlace para agregar nueva moto */
+        .add-moto {
+            display: block; /* Para ocupar toda la línea */
+            width: 200px;
+            margin: 20px auto; /* Centrado horizontal */
+            text-align: center;
+            background-color: #28a745; /* Verde */
+            color: white;
+            padding: 10px;
+            text-decoration: none; /* Sin subrayado */
+            border-radius: 8px; /* Bordes redondeados */
+            transition: background-color 0.3s ease; /* Efecto suave */
+        }
+
+        /* Efecto hover en el botón */
+        .add-moto:hover {
+            background-color: #218838; /* Verde más oscuro */
+        }
+
+        /* Contenedor de la lista */
+        ul {
+            list-style: none; /* Quita viñetas */
+            padding: 0;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* Cada tarjeta de moto */
+        li {
+            background: #fff; /* Fondo blanco */
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 10px; /* Bordes redondeados */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Sombra ligera */
+        }
+
+        /* Enlace dentro de la tarjeta */
+        li a {
+            font-size: 18px;
+            color: #007bff;
+            font-weight: bold;
+            text-decoration: none; /* Quita subrayado */
+        }
+
+        /* Hover en el enlace */
+        li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Imagen de la moto */
+        img {
+            margin-top: 10px;
+            max-width: 180px; /* Más pequeño que antes */
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #ccc; /* Borde gris claro */
+        }
+
+        /* Mensaje cuando no hay motos */
+        .empty {
+            text-align: center;
+            font-size: 18px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <!-- Título principal de la página -->
+    <h1>Lista de Motos</h1>
+
+    <!-- Enlace para ir al formulario de agregar una nueva moto -->
+    <a href="/add_moto" class="add-moto">+ Agregar Nueva Moto</a>
+
+    <!-- Lista de motos -->
+    <ul>
+        <!-- Inicio de bucle Jinja2 que recorre todas las motos de la base de datos -->
+        {% for moto in motos %}
+            <li> <!-- Cada moto será una "tarjeta" -->
+                <!-- Enlace al detalle de la moto usando su ID -->
+                <a href="{{ url_for('moto_detail', moto_id=moto['id']) }}">
+                    <!-- Mostramos marca, modelo y año -->
+                    {{ moto['marca'] }} {{ moto['modelo'] }} - {{ moto['anio'] }}
+                </a><br>
+
+                <!-- Mostrar imagen de la moto si existe -->
+                {% if moto['foto'] %}
+                    <!-- Imagen con estilos aplicados -->
+                    <img 
+                        src="{{ url_for('static', filename='uploads/' + moto['foto']) }}"
+                        alt="Foto de la moto"> 
+                {% endif %}
+            </li> <!-- Fin de la tarjeta -->
+        {% else %}
+            <!-- Mensaje si no hay motos registradas -->
+            <li class="empty">No hay motos registradas todavía.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

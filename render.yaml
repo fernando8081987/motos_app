@@ -1,0 +1,24 @@
+# ===============================================
+# Archivo de configuración para Render
+# Este archivo le dice a Render cómo construir y ejecutar tu app Flask
+# ===============================================
+
+services:  # 🔹 Lista de servicios que Render debe crear (puedes tener varios, aquí solo uno)
+  - type: web               # 🔸 Tipo de servicio: "web" indica que es una aplicación web
+    name: motos-flask       # 🔸 Nombre del servicio (puedes cambiarlo si deseas)
+    env: python             # 🔸 Indica que Render debe usar un entorno de Python
+    plan: free              # 🔸 Plan gratuito (Render tiene también planes pagos)
+    
+    # ==============================
+    # 🔧 COMANDOS DE CONSTRUCCIÓN Y EJECUCIÓN
+    # ==============================
+    buildCommand: pip install -r requirements.txt  # Render instalará todas las dependencias del archivo requirements.txt
+    startCommand: gunicorn app:app                 # Render iniciará tu app Flask con Gunicorn
+                                                   # "app:app" = (archivo app.py) : (objeto Flask llamado app)
+
+    # ==============================
+    # 🌿 VARIABLES DE ENTORNO
+    # ==============================
+    envVars:
+      - key: FLASK_ENV        # 🔸 Nombre de la variable de entorno
+        value: production     # 🔸 Valor que indica que la app corre en modo producción (más estable y seguro)

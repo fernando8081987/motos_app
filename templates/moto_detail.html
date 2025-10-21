@@ -1,0 +1,179 @@
+<!DOCTYPE html> <!-- Declaración de HTML5 -->
+<html lang="es"> <!-- Idioma: español -->
+<head>
+    <meta charset="UTF-8"> <!-- Codificación de caracteres -->
+    <title>Detalle de Moto</title> <!-- Título de la pestaña -->
+
+    <!-- Estilos CSS embebidos -->
+    <style>
+        body {
+            font-family: Arial, sans-serif; /* Fuente limpia */
+            background-color: #f4f4f9; /* Fondo suave */
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            background-color: #333; /* Fondo oscuro */
+            color: #fff; /* Texto blanco */
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 800px; /* Ancho máximo */
+            margin: 20px auto; /* Centrado */
+            background: #fff; /* Fondo blanco */
+            padding: 20px;
+            border-radius: 10px; /* Bordes redondeados */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Sombra ligera */
+        }
+
+        img {
+            max-width: 300px; /* Imagen más pequeña */
+            height: auto;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto 20px; /* Centrado y espacio debajo */
+        }
+
+        p, li {
+            font-size: 16px;
+            color: #333;
+        }
+
+        strong {
+            color: #000;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        ul {
+            list-style-type: none; /* Quitar viñetas */
+            padding: 0;
+        }
+
+        li {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        h2, h3 {
+            margin-top: 25px;
+            color: #444;
+        }
+
+        input[type="number"] {
+            padding: 8px;
+            width: 100px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Botones de acción */
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            margin-top: 15px;
+            background-color: #28a745; /* Verde */
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #218838;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado principal con marca, modelo y año -->
+    <h1>{{ moto.marca }} {{ moto.modelo }} ({{ moto.anio }})</h1>
+
+    <div class="container">
+        <!-- Mostrar la foto de la moto si existe -->
+        {% if moto.foto %}
+            <img src="{{ url_for('static', filename='uploads/' + moto.foto) }}"
+                 alt="Foto de la moto">
+        {% endif %}
+
+        <!-- Información financiera -->
+        <p><strong>Precio de Compra:</strong> S/{{ moto.precio_compra }}</p>
+        <p><strong>Precio de Venta:</strong> S/{{ moto.precio_venta }}</p>
+
+        <!-- Información del vendedor -->
+        <p><strong>Vendedor:</strong> {{ moto.vendedor }} ({{ moto.vendedor_cel }})</p>
+
+        <!-- Información del comprador -->
+        <p><strong>Comprador:</strong> {{ moto.comprador }} ({{ moto.comprador_cel }})</p>
+
+        <!-- Enlace para editar la moto -->
+        <a href="{{ url_for('edit_moto', moto_id=moto.id) }}" class="btn">Editar Moto</a>
+
+        <!-- Sección de gastos -->
+        <h2>Gastos</h2>
+        <ul>
+            {% for gasto in gastos %}
+                <li>
+                    {{ gasto.descripcion }} - S/{{ gasto.monto }}
+                    <a href="{{ url_for('edit_gasto', moto_id=moto.id, gasto_id=gasto.id) }}">Editar</a>
+                </li>
+            {% else %}
+                <li>No hay gastos registrados.</li>
+            {% endfor %}
+        </ul>
+
+        <!-- Enlace para agregar un gasto -->
+        <a href="{{ url_for('add_gasto', moto_id=moto.id) }}" class="btn">Agregar Gasto</a>
+
+        <!-- Resumen financiero -->
+        <h2>Resumen financiero</h2>
+        <p><strong>Costo de compra:</strong> S/{{ costo_compra }}</p>
+        <p><strong>Total en gastos:</strong> S/{{ total_gastos }}</p>
+        <p><strong>Total invertido:</strong> S/{{ total_invertido }}</p>
+
+        <!-- Calculadora -->
+        <h3>Calculadora de precio de venta</h3>
+        <label for="ganancia">Porcentaje de ganancia (%):</label>
+        <input type="number" id="ganancia" value="30" step="1" min="0" onchange="calcularPrecio()">
+
+        <p><strong>Precio sugerido de venta:</strong> S/<span id="precio_sugerido">0.00</span></p>
+    </div>
+
+    <!-- Script para calcular el precio sugerido -->
+    <script>
+        var total_invertido = parseFloat("{{ total_invertido | default(0) }}") || 0;
+
+        function calcularPrecio() {
+            const porcentaje = parseFloat(document.getElementById("ganancia").value);
+            const precio = total_invertido + (total_invertido * porcentaje / 100);
+            document.getElementById("precio_sugerido").innerText = precio.toFixed(2);
+        }
+
+        window.onload = calcularPrecio;
+    </script>
+
+    <!-- Enlace para volver -->
+    <a href="{{ url_for('index') }}" class="back-link">Volver a la lista</a>
+</body>
+</html>
